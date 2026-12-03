@@ -1,0 +1,37 @@
+INSURANCE APP PROJECT - NOTEBOOK STEPS
+
+1. Sabse pehle maine apne project ka naam "Insurance App" rakha.
+
+2. Maine VS Code open kiya aur apna project folder "insaurance_app" open kiya.
+
+3. Maine project ke andar app folder banaya. App ke code ko alag rakhne ke liye
+   core, routes aur templates folders use kiye.
+
+4. Maine root folder mein main.py entry file rakhi, jisse app ko start kiya ja sake.
+
+5. Maine app/main.py mein FastAPI application set up ki aur routes ko app ke saath
+   connect kiya.
+
+6. Maine app/templates/index.html file mein form ka web page banaya.
+   Form mein age, sex, BMI, children, smoker aur region ke fields rakhe.
+
+7. Maine app/routes/predictions.py mein home page aur form submit karne ke routes
+   set up kiye.
+
+8. Maine form ka button "Submit" rakha, taaki user apni details submit kar sake.
+
+9. Maine submit hone ke baad page par
+   "Thank you! Your details have been submitted successfully."
+   confirmation dikhaya.
+
+10. Maine confirmation ke saath submitted details ka summary bhi page par dikhaya:
+    age, sex, BMI, children, smoker aur region.
+
+11. Maine app/core/logging_config.py mein file logging set up ki.
+    Har submission ki details, status aur timestamp log/app.log mein record hote hain.
+
+12. Maine requirements.txt mein app ke liye FastAPI, Jinja2 aur
+    python-multipart dependencies rakhe.
+
+13. Aakhir mein maine home page, form submission, thank-you message,
+    details summary aur log entry ko test karke verify kiya.
