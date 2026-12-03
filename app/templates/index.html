@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f7f5">
+  <title>Insurance estimate | CoverWell</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #172a35;
+      background: #f3f7f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink: #172a35;
+      --muted: #64757b;
+      --green: #15765f;
+      --green-dark: #105b4a;
+      --line: #dce7e2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(196, 226, 212, 0.58), transparent 34rem),
+        #f3f7f5;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .secure-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .secure-note svg {
+      width: 16px;
+      height: 16px;
+      color: var(--green);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(460px, 1.1fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 88px);
+    }
+
+    .intro {
+      padding: 18px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: #54a78a;
+      content: "";
+    }
+
+    h1 {
+      max-width: 510px;
+      margin: 0;
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 650;
+      letter-spacing: -0.065em;
+      line-height: 1.05;
+    }
+
+    .intro-copy {
+      max-width: 440px;
+      margin: 20px 0 30px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .benefits {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .benefits li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #40565b;
+      font-size: 14px;
+    }
+
+    .check {
+      display: grid;
+      flex: 0 0 23px;
+      width: 23px;
+      height: 23px;
+      place-items: center;
+      border: 1px solid #c8e3d7;
+      border-radius: 50%;
+      background: #e7f3ed;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .form-card {
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid rgba(220, 231, 226, 0.9);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(32, 63, 53, 0.1);
+    }
+
+    .card-heading {
+      margin-bottom: 24px;
+    }
+
+    .card-heading h2 {
+      margin: 0 0 7px;
+      font-size: 23px;
+      font-weight: 680;
+      letter-spacing: -0.04em;
+    }
+
+    .card-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .notice {
+      margin: 0 0 20px;
+      padding: 13px 15px;
+      border: 1px solid;
+      border-radius: 11px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .notice-success {
+      border-color: #b8dfcd;
+      background: #eff8f3;
+      color: #155e49;
+    }
+
+    .submission-summary {
+      margin: -4px 0 20px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fbfdfc;
+    }
+
+    .submission-summary h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .submission-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      margin: 0;
+    }
+
+    .submission-details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .submission-details dt {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .submission-details dd {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 650;
+      text-align: right;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #30444b;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 48px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .field input::placeholder {
+      color: #9aa8a9;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #4a9a7e;
+      box-shadow: 0 0 0 3px rgba(52, 141, 111, 0.14);
+    }
+
+    .field-hint {
+      margin: 7px 0 0;
+      color: #7a898c;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .submit-button {
+      display: flex;
+      width: 100%;
+      min-height: 51px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--green);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      background: var(--green-dark);
+    }
+
+    .submit-button:focus-visible {
+      outline: 3px solid rgba(52, 141, 111, 0.35);
+      outline-offset: 3px;
+    }
+
+    .submit-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .privacy-note {
+      margin: 15px 0 0;
+      color: #819092;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .page-shell {
+        width: min(620px, calc(100% - 36px));
+      }
+
+      .topbar {
+        margin-bottom: 28px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .intro {
+        padding: 0;
+      }
+
+      h1 {
+        max-width: 580px;
+        font-size: clamp(38px, 9vw, 52px);
+      }
+
+      .intro-copy {
+        margin: 14px 0 19px;
+      }
+
+      .benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page-shell {
+        width: min(100% - 28px, 440px);
+        padding-top: 19px;
+      }
+
+      .topbar {
+        margin-bottom: 27px;
+      }
+
+      .secure-note {
+        gap: 5px;
+        font-size: 11px;
+      }
+
+      .layout {
+        gap: 23px;
+      }
+
+      .eyebrow {
+        margin-bottom: 13px;
+      }
+
+      .intro-copy {
+        font-size: 14px;
+      }
+
+      .benefits {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .form-card {
+        padding: 23px 19px;
+        border-radius: 17px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CoverWell home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>CoverWell</span>
+      </a>
+      <span class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        No sign-up needed
+      </span>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A clearer way to plan</p>
+        <h1 id="page-title">Health cover, made more personal.</h1>
+        <p class="intro-copy">
+          Share a few details to log your insurance information. Estimates will be available
+          after the ML model is added.
+        </p>
+        <ul class="benefits" aria-label="Estimate benefits">
+          <li><span class="check" aria-hidden="true">✓</span>Quick, simple submission</li>
+          <li><span class="check" aria-hidden="true">✓</span>No commitment required</li>
+        </ul>
+      </section>
+
+      <section class="form-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <h2 id="form-title">Tell us about yourself</h2>
+          <p>Enter your details below to add them to the application log.</p>
+        </div>
+
+        {% if result_message %}
+          <p class="notice notice-success" role="status" aria-live="polite">{{ result_message }}</p>
+          <section class="submission-summary" aria-labelledby="submitted-details-title">
+            <h3 id="submitted-details-title">Submitted details</h3>
+            <dl class="submission-details">
+              <div><dt>Age</dt><dd>{{ form_data.get('age') }}</dd></div>
+              <div><dt>Sex</dt><dd>{{ form_data.get('sex')|title }}</dd></div>
+              <div><dt>BMI</dt><dd>{{ form_data.get('bmi') }}</dd></div>
+              <div><dt>Children</dt><dd>{{ form_data.get('children') }}</dd></div>
+              <div><dt>Smoker</dt><dd>{{ form_data.get('smoker')|capitalize }}</dd></div>
+              <div><dt>Region</dt><dd>{{ form_data.get('region')|title }}</dd></div>
+            </dl>
+          </section>
+        {% endif %}
+        <form action="/submit" method="post">
+          <div class="form-grid">
+            <div class="field">
+              <label for="age">Age</label>
+              <input id="age" type="number" name="age" min="0" placeholder="e.g. 30" value="{{ form_data.get('age', '') }}" required>
+            </div>
+
+            <div class="field">
+              <label for="sex">Sex</label>
+              <select id="sex" name="sex" required>
+                <option value="">Select an option</option>
+                <option value="male" {% if form_data.get('sex') == 'male' %}selected{% endif %}>Male</option>
+                <option value="female" {% if form_data.get('sex') == 'female' %}selected{% endif %}>Female</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bmi">Body mass index (BMI)</label>
+              <input id="bmi" type="number" name="bmi" min="0" step="0.01" placeholder="e.g. 24.5" value="{{ form_data.get('bmi', '') }}" aria-describedby="bmi-hint" required>
+              <p class="field-hint" id="bmi-hint">Your BMI (height and weight measure)</p>
+            </div>
+
+            <div class="field">
+              <label for="children">Children</label>
+              <input id="children" type="number" name="children" min="0" placeholder="e.g. 1" value="{{ form_data.get('children', '') }}" required>
+            </div>
+
+            <div class="field">
+              <label for="smoker">Do you smoke?</label>
+              <select id="smoker" name="smoker" required>
+                <option value="">Select an option</option>
+                <option value="yes" {% if form_data.get('smoker') == 'yes' %}selected{% endif %}>Yes</option>
+                <option value="no" {% if form_data.get('smoker') == 'no' %}selected{% endif %}>No</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="region">Region</label>
+              <select id="region" name="region" required>
+                <option value="">Select your region</option>
+                <option value="southwest" {% if form_data.get('region') == 'southwest' %}selected{% endif %}>Southwest</option>
+                <option value="southeast" {% if form_data.get('region') == 'southeast' %}selected{% endif %}>Southeast</option>
+                <option value="northwest" {% if form_data.get('region') == 'northwest' %}selected{% endif %}>Northwest</option>
+                <option value="northeast" {% if form_data.get('region') == 'northeast' %}selected{% endif %}>Northeast</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="submit-button" type="submit">
+            Submit
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="privacy-note">Your submitted details are recorded in the application log.</p>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
